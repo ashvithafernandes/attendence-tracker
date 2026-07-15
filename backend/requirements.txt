@@ -4,7 +4,7 @@ sqlalchemy
 psycopg2-binary
 pydantic
 pyjwt
-passlib[bcrypt]
+bcrypt==4.0.1
 pandas
 openpyxl
 python-multipart
