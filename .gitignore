@@ -1,0 +1,34 @@
+# General
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+Thumbs.db
