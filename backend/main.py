@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import auth, classes, students, attendance
+from fastapi.responses import JSONResponse
+from fastapi import Request
 
 app = FastAPI(
     title="Attendance Tracker API",
@@ -27,6 +29,13 @@ app.include_router(attendance.router)
 @app.get("/", tags=["Health"])
 def root():
     return {"message": "Attendance Tracker API is running 🚀"}
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Internal Server Error: {str(exc)}", "type": str(type(exc))}
+    )
 
 if __name__ == "__main__":
     import uvicorn
